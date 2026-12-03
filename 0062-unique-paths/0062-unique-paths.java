@@ -1,27 +1,26 @@
 class Solution {
+    int dp[][];
+
     public int uniquePaths(int m, int n) {
-    int dp[][] = new int[m+1][n+1];
-    for(int i=0;i<m+1;i++){
-        Arrays.fill(dp[i],-1);
-    }   
-    return recur(m,n,dp);
+        dp = new int[m+1][n+1];
 
-    }
-    public int recur(int m , int n , int dp[][]){
-        if(m==1 && n==1){
-            dp[m][n] =1;
-            return 1;
+        for(int i = 0; i < m+1; i++) {
+            Arrays.fill(dp[i], -1);
         }
-        if(m==0 || n==0){
-            dp[m][n] =0;
-            return 0;
-        }
-        if(dp[m][n]!=-1){
-            return dp[m][n];
-        }
-        int ways = recur(m-1,n,dp) + recur(m,n-1,dp);
-        dp[m][n] = ways;
-        return ways;
+
+        return solve(1, 1, m, n);
     }
 
+    int solve(int i, int j, int m, int n) {
+        if(i > m || j > n) return 0;
+
+        if(i == m && j == n) return 1;
+
+        if(dp[i][j] != -1) return dp[i][j];
+
+        int right = solve(i, j+1, m, n);
+        int down = solve(i+1, j, m, n);
+
+        return dp[i][j] = right + down;
+    }
 }
