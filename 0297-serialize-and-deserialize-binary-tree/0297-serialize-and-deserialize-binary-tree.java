@@ -1,52 +1,75 @@
+import java.util.*;
+
 public class Codec {
 
-    // Encodes a tree to a single string.
     public String serialize(TreeNode root) {
-        if (root == null) return "null";
+
+        if (root == null) return "#";
 
         StringBuilder sb = new StringBuilder();
+
         Queue<TreeNode> q = new LinkedList<>();
-        q.add(root);
+        q.offer(root);
 
         while (!q.isEmpty()) {
+
             TreeNode curr = q.poll();
 
             if (curr == null) {
-                sb.append("null,");
+                sb.append("#,");
                 continue;
             }
 
             sb.append(curr.val).append(",");
-            q.add(curr.left);
-            q.add(curr.right);
+
+            q.offer(curr.left);
+            q.offer(curr.right);
         }
 
         return sb.toString();
     }
 
-    // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        if (data.equals("null")) return null;
 
-        String[] arr = data.split(",");
-        TreeNode root = new TreeNode(Integer.parseInt(arr[0]));
+        if (data.equals("#")) return null;
+
+        String[] values = data.split(",");
+
+        TreeNode root = new TreeNode(
+            Integer.parseInt(values[0])
+        );
+
         Queue<TreeNode> q = new LinkedList<>();
-        q.add(root);
+        q.offer(root);
+
         int i = 1;
 
-        while (!q.isEmpty() && i < arr.length) {
+        while (!q.isEmpty()) {
+
             TreeNode curr = q.poll();
 
-            if (!arr[i].equals("null")) {
-                curr.left = new TreeNode(Integer.parseInt(arr[i]));
-                q.add(curr.left);
+            // Construct left child
+            if (!values[i].equals("#")) {
+
+                curr.left = new TreeNode(
+                    Integer.parseInt(values[i])
+                );
+
+                q.offer(curr.left);
             }
+
             i++;
 
-            if (i < arr.length && !arr[i].equals("null")) {
-                curr.right = new TreeNode(Integer.parseInt(arr[i]));
-                q.add(curr.right);
+            // Construct right child
+            if (!values[i].equals("#")) {
+
+                curr.right = new TreeNode(
+                    Integer.parseInt(values[i])
+                );
+
+                q.offer(curr.right);
             }
+
             i++;
         }
 
